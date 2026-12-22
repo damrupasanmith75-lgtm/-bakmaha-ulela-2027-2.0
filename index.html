@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Bakmaha Ulela 2027</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap');
+
+:root {
+  --gold:#ffd166;
+  --orange:#ff7139;
+  --dark:#170c20;
+  --purple:#35134a;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:'Noto Sans Sinhala',sans-serif;
+ background:var(--dark);
+ color:white;
+ overflow-x:hidden;
+}
+
+html{scroll-behavior:smooth}
+
+#particles{
+ position:fixed;inset:0;pointer-events:none;
+ z-index:0;overflow:hidden;
+}
+
+.spark{
+ position:absolute;
+ width:5px;height:5px;
+ background:#ffd166;
+ border-radius:50%;
+ animation:float 7s linear infinite;
+ box-shadow:0 0 15px #ffb52e;
+}
+
+@keyframes float{
+ 0%{transform:translateY(110vh) scale(.3);opacity:0}
+ 20%{opacity:1}
+ 100%{transform:translateY(-10vh) scale(1.5);opacity:0}
+}
+
+nav{
+ position:fixed;top:0;width:100%;
+ z-index:10;
+ display:flex;justify-content:space-between;
+ align-items:center;padding:15px 7%;
+ background:#160b20dc;
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid #ffffff20;
+}
+
+.logo{font-weight:800;color:var(--gold);font-size:17px}
+nav a{color:white;text-decoration:none;font-size:12px;margin-left:15px}
+nav a:hover{color:var(--gold)}
+
+.hero{
+ min-height:100vh;
+ display:flex;align-items:center;
+ justify-content:center;text-align:center;
+ padding:120px 20px 80px;
+ position:relative;
+ background:
+ radial-gradient(ellipse at 50% 80%,#a33b24 0%,transparent 55%),
+ linear-gradient(145deg,#170c20,#46184d 55%,#a53d24);
+ overflow:hidden;
+}
+
+.hero:before{
+ content:"";
+ position:absolute;inset:0;
+ background:linear-gradient(transparent,#170c20aa);
+ pointer-events:none;
+}
+
+.hero-content{position:relative;z-index:2;max-width:850px}
+
+.tag{
+ display:inline-block;
+ border:1px solid #ffd16680;
+ padding:9px 20px;border-radius:50px;
+ color:var(--gold);font-size:12px;
+ letter-spacing:2px;margin-bottom:25px;
+}
+
+h1{
+ font-size:clamp(38px,9vw,85px);
+ line-height:1.35;
+ font-weight:800;
+ background:linear-gradient(90deg,#fff,#ffd166,#ff8a45,#fff);
+ background-size:200%;
+ color:transparent;
+ background-clip:text;
+ animation:shine 4s linear infinite;
+ text-shadow:0 0 35px #ffac3850;
+}
+
+@keyframes shine{to{background-position:200%}}
+
+.hero p{margin:20px auto;color:#f3dce9;line-height:2;font-size:14px}
+
+.year{
+ font-size:clamp(50px,12vw,100px);
+ font-weight:800;color:#ffffff15;
+ letter-spacing:10px;
+ position:absolute;bottom:0;
+}
+
+.btn{
+ display:inline-block;
+ padding:14px 25px;
+ border:0;border-radius:50px;
+ background:linear-gradient(120deg,#ffd166,#ff813b);
+ color:#321126;font-weight:800;
+ cursor:pointer;text-decoration:none;
+ margin:7px;font-family:inherit;
+ box-shadow:0 5px 25px #ff8a4550;
+ transition:.3s;
+}
+
+.btn:hover{transform:translateY(-4px) scale(1.04)}
+
+.btn2{
+ background:transparent;color:white;
+ border:1px solid #ffd166;
+ box-shadow:none;
+}
+
+section{
+ position:relative;z-index:1;
+ padding:80px 7%;
+}
+
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{font-size:clamp(24px,5vw,37px);color:var(--gold)}
+.section-title p{font-size:12px;color:#c9aebe;margin-top:10px}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+ max-width:1100px;margin:auto;
+}
+
+.card{
+ background:linear-gradient(145deg,#ffffff12,#ffffff05);
+ border:1px solid #ffffff20;
+ border-radius:20px;padding:25px;
+ text-align:center;
+ transition:.3s;
+ backdrop-filter:blur(10px);
+}
+
+.card:hover{transform:translateY(-7px);border-color:var(--gold)}
+
+.emoji{font-size:48px;margin-bottom:15px}
+.card h3{color:var(--gold);font-size:17px;margin-bottom:12px}
+.card p{font-size:12px;line-height:1.9;color:#d5c5d0}
+.card button{margin-top:15px}
+
+.game{
+ max-width:700px;margin:auto;
+ background:#ffffff0c;
+ border:1px solid #ffffff25;
+ padding:30px 20px;border-radius:22px;
+ text-align:center;
+}
+
+#pot{
+ font-size:100px;
+ cursor:pointer;
+ display:inline-block;
+ transition:.15s;
+ user-select:none;
+}
+
+#pot:active{transform:rotate(-15deg) scale(.8)}
+
+#gameMessage{margin:15px;color:var(--gold);min-height:30px}
+
+#quizQuestion{font-size:17px;line-height:1.8;margin:20px 0}
+
+.answer{
+ display:block;width:100%;padding:13px;
+ margin:9px 0;border:1px solid #ffffff30;
+ background:#ffffff0c;color:white;
+ border-radius:12px;cursor:pointer;font-family:inherit;
+}
+
+.answer:hover{background:#a64b5e}
+
+#score{color:var(--gold);margin-top:15px}
+
+.countdown{
+ display:flex;justify-content:center;
+ gap:12px;flex-wrap:wrap;margin-top:30px;
+}
+
+.time{
+ background:#ffffff12;border:1px solid #ffd16660;
+ border-radius:15px;padding:15px;
+ min-width:75px;
+}
+
+.time strong{display:block;color:var(--gold);font-size:25px}
+.time span{font-size:10px;color:#d7c6d2}
+
+.event{
+ display:flex;gap:15px;align-items:center;
+ padding:18px;border-bottom:1px solid #ffffff20;
+ text-align:left;
+}
+
+.event b{color:var(--gold);min-width:75px;font-size:13px}
+
+footer{
+ position:relative;z-index:1;
+ padding:40px 15px;text-align:center;
+ background:#0c0711;border-top:1px solid #ffffff20;
+}
+
+footer h2{color:var(--gold);font-size:19px}
+footer p{font-size:11px;color:#a998a9;margin-top:12px;line-height:2}
+
+@media(max-width:600px){
+ nav{padding:12px 4%}
+ nav a{margin-left:7px;font-size:10px}
+ .logo{font-size:12px}
+ section{padding:65px 5%}
+ .game{padding:20px 12px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<nav>
+ <div class="logo">🌞 BAKMAHA 2027</div>
+ <div>
+  <a href="#home">HOME</a>
+  <a href="#games">GAMES</a>
+  <a href="#events">EVENTS</a>
+ </div>
+</nav>
+
+<header class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag">🇱🇰 SRI LANKA DIGITAL FESTIVAL</div>
+  <h1>ඩිජිටල්<br>බක්මහ උලෙළ</h1>
+  <p>
+   සිංහල හා දෙමළ අලුත් අවුරුද්දේ සතුට<br>
+   දැන් ඔබේ දුරකථනයටත් පරිගණකයටත්!
+  </p>
+  <a href="#games" class="btn">🎮 ක්‍රීඩා කරන්න</a>
+  <a href="#events" class="btn btn2">අවුරුදු කලාපයට යන්න</a>
+  <div class="countdown" id="countdown">
+   <div class="time"><strong id="days">00</strong><span>දින</span></div>
+   <div class="time"><strong id="hours">00</strong><span>පැය</span></div>
+   <div class="time"><strong id="mins">00</strong><span>මිනිත්තු</span></div>
+   <div class="time"><strong id="secs">00</strong><span>තත්පර</span></div>
+  </div>
+ </div>
+ <div class="year">2027</div>
+</header>
+
+<section id="games">
+ <div class="section-title">
+  <h2>🎮 ඩිජිටල් ක්‍රීඩා කලාපය</h2>
+  <p>ඔබේ දක්ෂතා පෙන්වන්න. අවුරුදු සතුට විඳින්න!</p>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <div class="emoji">🥥</div>
+   <h3>කනාමුට්ටි බිඳීම</h3>
+   <p>ඔබේ උත්සාහයෙන් මුට්ටිය බිඳ ජයග්‍රහණය ලබාගන්න.</p>
+   <button class="btn" onclick="startPot()">ක්‍රීඩා කරන්න</button>
+  </div>
+  <div class="card">
+   <div class="emoji">🎲</div>
+   <h3>වාසනාවේ දාදු</h3>
+   <p>දාදු කැටය දමා ඔබට ලැබෙන අංකය බලන්න.</p>
+   <button class="btn" onclick="rollDice()">දාදු දමන්න</button>
+   <p id="diceResult"></p>
+  </div>
+  <div class="card">
+   <div class="emoji">🧠</div>
+   <h3>අවුරුදු ප්‍රශ්න තරගය</h3>
+   <p>අවුරුදු සම්ප්‍රදායන් පිළිබඳ ඔබේ දැනුම පරීක්ෂා කරන්න.</p>
+   <button class="btn" onclick="startQuiz()">තරගයට යන්න</button>
+  </div>
+  <div class="card">
+   <div class="emoji">🎯</div>
+   <h3>වාසනා ඉලක්කය</h3>
+   <p>ඉලක්කයට පහර දී ලකුණු ලබාගන්න.</p>
+   <button class="btn" onclick="targetGame()">ආරම්භ කරන්න</button>
+   <p id="targetResult"></p>
+  </div>
+ </div>
+</section>
+
+<section id="potGame">
+ <div class="section-title">
+  <h2>🥥 ඔන්ලයින් කනාමුට්ටි</h2>
+  <p>මුට්ටිය බිඳීමට උත්සාහ කරන්න!</p>
+ </div>
+ <div class="game">
+  <div id="pot" onclick="hitPot()">🏺</div>
+  <h3 id="gameMessage">ක්‍රීඩාව ආරම්භ කරන්න!</h3>
+  <p id="hits">පහරවල්: 0 / 8</p>
+  <button class="btn" onclick="startPot()">නැවත ආරම්භ කරන්න</button>
+ </div>
+</section>
+
+<section id="quiz">
+ <div class="section-title">
+  <h2>🧠 අවුරුදු දැනුම</h2>
+  <p>නිවැරදි පිළිතුරු ලබා ලකුණු එකතු කරගන්න.</p>
+ </div>
+ <div class="game">
+  <div id="quizQuestion">තරගය ආරම්භ කිරීමට බොත්තම ඔබන්න.</div>
+  <div id="answers"></div>
+  <p id="score">ලකුණු: 0</p>
+  <button class="btn" onclick="startQuiz()">තරගය ආරම්භ කරන්න</button>
+ </div>
+</section>
+
+<section id="events">
+ <div class="section-title">
+  <h2>🌺 අවුරුදු උත්සව කලාපය</h2>
+  <p>අපේ සංස්කෘතියේ සුන්දරත්වය එකම තැනකින්.</p>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="emoji">🥁</div><h3>රබන් වාදනය</h3><p>අවුරුදු රබන් සම්ප්‍රදාය හා ගීත.</p></div>
+  <div class="card"><div class="emoji">👑</div><h3>අවුරුදු කුමරා සහ කුමරිය</h3><p>ඩිජිටල් තරග කලාපය.</p></div>
+  <div class="card"><div class="emoji">🌸</div><h3>අවුරුදු සුබපැතුම්</h3><p>සතුට සහ සාමය පිරුණු නව වසරක්.</p></div>
+  <div class="card"><div class="emoji">🎨</div><h3>නිර්මාණ කලාපය</h3><p>ඔබේ අවුරුදු නිර්මාණ ප්‍රදර්ශනය කරන්න.</p></div>
+ </div>
+</section>
+
+<section>
+ <div class="section-title">
+  <h2>🌞 අවුරුදු සුබ පැතුම</h2>
+  <p>නව වසරට නව බලාපොරොත්තු!</p>
+ </div>
+ <div class="game">
+  <div class="emoji">🌺🌞🌺</div>
+  <h2 style="color:#ffd166">සුබ අලුත් අවුරුද්දක් වේවා!</h2>
+  <p style="margin-top:15px;line-height:2">
+   සතුට, සාමය, සෞභාග්‍යය සහ ජයග්‍රහණය පිරුණු
+   සුන්දර අලුත් අවුරුද්දක් වේවා!
+  </p>
+ </div>
+</section>
+
+<footer>
+ <h2>DIGITAL BAKMAHA ULELA 2027</h2>
+ <p>අපේකම • සංස්කෘතිය • තාක්ෂණය</p>
+ <p>Created by Damiru pasanmith</p>
+ <p>© 2027 Digital Bakmaha Ulela. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// Background animation
+const particles=document.getElementById("particles");
+for(let i=0;i<35;i++){
+ const s=document.createElement("div");
+ s.className="spark";
+ s.style.left=Math.random()*100+"%";
+ s.style.animationDelay=Math.random()*7+"s";
+ s.style.animationDuration=(5+Math.random()*8)+"s";
+ particles.appendChild(s);
+}
+
+// Countdown: April 13, 2027
+function updateCountdown(){
+ const target=new Date("2027-04-13T00:00:00+05:30").getTime();
+ const now=Date.now();
+ let diff=target-now;
+ if(diff<0)diff=0;
+ document.getElementById("days").textContent=Math.floor(diff/86400000);
+ document.getElementById("hours").textContent=Math.floor(diff/3600000)%24;
+ document.getElementById("mins").textContent=Math.floor(diff/60000)%60;
+ document.getElementById("secs").textContent=Math.floor(diff/1000)%60;
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// Kana mutti game
+let hits=0;
+function startPot(){
+ hits=0;
+ document.getElementById("pot").textContent="🏺";
+ document.getElementById("hits").textContent="පහරවල්: 0 / 8";
+ document.getElementById("gameMessage").textContent="මුට්ටියට පහර දෙන්න!";
+}
+function hitPot(){
+ if(hits>=8)return;
+ hits++;
+ document.getElementById("hits").textContent="පහරවල්: "+hits+" / 8";
+ const pot=document.getElementById("pot");
+ if(hits===8){
+  pot.textContent="💥";
+  document.getElementById("gameMessage").textContent="🎉 ඔබ ජයග්‍රහණය කළා!";
+ }else{
+  pot.textContent=hits%2?"🏺":"🪴";
+  document.getElementById("gameMessage").textContent="තව "+(8-hits)+" පහරක් උත්සාහ කරන්න!";
+ }
+}
+
+// Dice
+function rollDice(){
+ const n=Math.floor(Math.random()*6)+1;
+ document.getElementById("diceResult").textContent="🎲 ඔබට ලැබුණේ: "+n;
+}
+
+// Target game
+function targetGame(){
+ const n=Math.floor(Math.random()*10)+1;
+ document.getElementById("targetResult").textContent=
+ n>=7?"🎯 විශිෂ්ටයි! ලකුණු "+n:"ඔබට ලැබුණේ ලකුණු "+n;
+}
+
+// Quiz
+const questions=[
+ ["අවුරුදු උත්සවය සමරන්නේ කුමන මාසයේද?",["අප්‍රේල්","ජූනි","අගෝස්තු"],0],
+ ["අවුරුදු ක්‍රීඩාවක් වන්නේ කුමක්ද?",["ක්‍රිකට්","කනාමුට්ටි බිඳීම","පාපන්දු"],1],
+ ["රබන් යනු කුමක්ද?",["වාද්‍ය භාණ්ඩයක්","ආහාරයක්","ඇඳුමක්"],0],
+ ["අවුරුදු කැවිල්ලක් වන්නේ කුමක්ද?",["කේක්","කොකිස්","අයිස්ක්‍රීම්"],1],
+ ["අවුරුදු නැකත් සම්බන්ධ වන්නේ කුමකටද?",["සම්ප්‍රදායට","ක්‍රීඩාවට පමණක්","ගමනට"],0]
+];
+
+let qIndex=0,points=0,locked=false;
+
+function startQuiz(){
+ qIndex=0;points=0;locked=false;
+ showQuestion();
+}
+function showQuestion(){
+ const q=questions[qIndex];
+ document.getElementById("quizQuestion").textContent=
+ (qIndex+1)+". "+q[0];
+ document.getElementById("score").textContent="ලකුණු: "+points;
+ const box=document.getElementById("answers");
+ box.innerHTML="";
+ q[1].forEach((answer,i)=>{
+  const b=document.createElement("button");
+  b.className="answer";
+  b.textContent=answer;
+  b.onclick=()=>checkAnswer(i);
+  box.appendChild(b);
+ });
+}
+function checkAnswer(i){
+ if(locked)return;
+ locked=true;
+ if(i===questions[qIndex][2])points++;
+ document.getElementById("score").textContent="ලකුණු: "+points;
+ const buttons=document.querySelectorAll(".answer");
+ buttons.forEach(b=>b.disabled=true);
+ setTimeout(()=>{
+  qIndex++;
+  locked=false;
+  if(qIndex<questions.length)showQuestion();
+  else{
+   document.getElementById("quizQuestion").textContent=
+   "🎉 තරගය අවසන්! ඔබේ ලකුණු: "+points+"/5";
+   document.getElementById("answers").innerHTML=
+   '<button class="btn" onclick="startQuiz()">නැවත ක්‍රීඩා කරන්න</button>';
+  }
+ },700);
+}
+</script>
+</body>
+</html>
